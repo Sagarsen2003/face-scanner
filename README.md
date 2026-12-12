@@ -24,7 +24,7 @@ Developed by **[Sagar Sengupta](https://github.com/Sagarsen2003)**
 > End-to-end execution walkthrough of [`face.py`](./face.py) verified against [`haarcascade_frontalface_default.xml`](./haarcascade_frontalface_default.xml) (`OpenCV 4.14.0`, `640×480` frames): loading the `25`-stage / `2,913`-tree Haar cascade (`24×24` base window), converting BGR frames to single-channel grayscale (`f`), running `detectMultiScale(f, 1.3, 6)` across standard framing (`30.98 ms`), close-up multi-scale framing (`23.60 ms`), and ornate wall backdrop (`0` false positives, `21.99 ms`) inside the Windows OpenCV `"img"` window, and releasing the camera cleanly when `h == 20` (`Ctrl+T` / `0x14`).
 
 <div align="center">
-  <img src="./docs/demo/face-scanner-demo.gif" alt="Face Scanner Real-Time OpenCV Haar Cascade Detection Walkthrough" width="100%" />
+  <img src="./docs/demo/face-scanner-walkthrough.gif" alt="Face Scanner Real-Time OpenCV Haar Cascade Detection Walkthrough" width="100%" />
 </div>
 
 ### Visual Showcase
@@ -37,17 +37,17 @@ Developed by **[Sagar Sengupta](https://github.com/Sagarsen2003)**
     </td>
     <td width="50%" align="center">
       <strong>Stage 2: Grayscale &amp; Haar Multi-Scale Scan</strong><br />
-      <img src="./docs/screenshots/02-grayscale-and-haar-detection.png" alt="BGR2GRAY conversion and detectMultiScale(f, 1.3, 6) sliding-window detection" />
+      <img src="./docs/screenshots/02-grayscale-and-haar-scan.png" alt="BGR2GRAY conversion and detectMultiScale(f, 1.3, 6) sliding-window detection" />
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <strong>Stage 3: Live OpenCV <code>img</code> Window Detections</strong><br />
-      <img src="./docs/screenshots/03-live-opencv-window-detection.png" alt="Real captured Windows OpenCV img HighGUI windows showing standard and close-up red bounding boxes" />
+      <img src="./docs/screenshots/03-opencv-window-detections.png" alt="Real captured Windows OpenCV img HighGUI windows showing standard and close-up red bounding boxes" />
     </td>
     <td width="50%" align="center">
       <strong>Stage 4: Backdrop Filtering &amp; Clean Exit</strong><br />
-      <img src="./docs/screenshots/04-frontal-bounds-and-clean-exit.png" alt="Ornate wall backdrop returning 0 false positives under minNeighbors=6 and Ctrl+T (h == 20) teardown sequence" />
+      <img src="./docs/screenshots/04-backdrop-filter-and-exit.png" alt="Ornate wall backdrop returning 0 false positives under minNeighbors=6 and Ctrl+T (h == 20) teardown sequence" />
     </td>
   </tr>
 </table>
@@ -150,12 +150,12 @@ flowchart TD
 face-scanner/
 ├── docs/
 │   ├── demo/
-│   │   └── face-scanner-demo.gif                        # Animated live walkthrough of face.py execution
+│   │   └── face-scanner-walkthrough.gif                 # Animated live walkthrough of face.py execution
 │   └── screenshots/
 │       ├── 01-cascade-init-and-webcam-setup.png         # Stage 1: Cascade XML specs & VideoCapture(0) init
-│       ├── 02-grayscale-and-haar-detection.png          # Stage 2: BGR2GRAY conversion & detectMultiScale(f, 1.3, 6)
-│       ├── 03-live-opencv-window-detection.png          # Stage 3: Real Windows OpenCV "img" standard & close-up captures
-│       └── 04-frontal-bounds-and-clean-exit.png         # Stage 4: Backdrop filtering (minNeighbors=6) & Ctrl+T teardown
+│       ├── 02-grayscale-and-haar-scan.png               # Stage 2: BGR2GRAY conversion & detectMultiScale(f, 1.3, 6)
+│       ├── 03-opencv-window-detections.png              # Stage 3: Real Windows OpenCV "img" standard & close-up captures
+│       └── 04-backdrop-filter-and-exit.png              # Stage 4: Backdrop filtering (minNeighbors=6) & Ctrl+T teardown
 ├── face.py                                              # 18-line real-time OpenCV webcam face scanner script
 ├── haarcascade_frontalface_default.xml                  # Pre-trained 25-stage frontal face Haar cascade (1.29 MB)
 ├── haarcascade_smile.xml                                # Pre-trained 20-stage smile Haar cascade (281.9 KB, optional)
