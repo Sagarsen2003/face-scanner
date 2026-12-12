@@ -21,7 +21,7 @@ Developed by **[Sagar Sengupta](https://github.com/Sagarsen2003)**
 
 ### Live Detection Walkthrough
 
-> End-to-end execution walkthrough of [`face.py`](./face.py) verified against [`haarcascade_frontalface_default.xml`](./haarcascade_frontalface_default.xml) (`OpenCV 4.14.0`, `640×480` frames): loading the `25`-stage / `2,913`-tree Haar cascade (`24×24` base window), converting BGR webcam frames to single-channel grayscale (`f`), running `detectMultiScale(f, 1.3, 6)` across single-face (`19.77 ms`), multi-face (`18.76 ms`), and `90°` side-profile (`0` detections, `16.24 ms`) frames inside the Windows OpenCV `"img"` window, and releasing the camera cleanly when `h == 20` (`Ctrl+T` / `0x14`).
+> End-to-end execution walkthrough of [`face.py`](./face.py) verified against [`haarcascade_frontalface_default.xml`](./haarcascade_frontalface_default.xml) (`OpenCV 4.14.0`, `640×480` frames): loading the `25`-stage / `2,913`-tree Haar cascade (`24×24` base window), converting BGR frames to single-channel grayscale (`f`), running `detectMultiScale(f, 1.3, 6)` across standard framing (`30.98 ms`), close-up multi-scale framing (`23.60 ms`), and ornate wall backdrop (`0` false positives, `21.99 ms`) inside the Windows OpenCV `"img"` window, and releasing the camera cleanly when `h == 20` (`Ctrl+T` / `0x14`).
 
 <div align="center">
   <img src="./docs/demo/face-scanner-demo.gif" alt="Face Scanner Real-Time OpenCV Haar Cascade Detection Walkthrough" width="100%" />
@@ -43,24 +43,25 @@ Developed by **[Sagar Sengupta](https://github.com/Sagarsen2003)**
   <tr>
     <td width="50%" align="center">
       <strong>Stage 3: Live OpenCV <code>img</code> Window Detections</strong><br />
-      <img src="./docs/screenshots/03-live-opencv-window-detection.png" alt="Real captured Windows OpenCV img HighGUI windows showing single-face and multi-face red bounding boxes" />
+      <img src="./docs/screenshots/03-live-opencv-window-detection.png" alt="Real captured Windows OpenCV img HighGUI windows showing standard and close-up red bounding boxes" />
     </td>
     <td width="50%" align="center">
-      <strong>Stage 4: Profile Behavior &amp; Clean Exit</strong><br />
-      <img src="./docs/screenshots/04-frontal-bounds-and-clean-exit.png" alt="90-degree side profile returning 0 frontal boxes and Ctrl+T (h == 20) teardown sequence" />
+      <strong>Stage 4: Backdrop Filtering &amp; Clean Exit</strong><br />
+      <img src="./docs/screenshots/04-frontal-bounds-and-clean-exit.png" alt="Ornate wall backdrop returning 0 false positives under minNeighbors=6 and Ctrl+T (h == 20) teardown sequence" />
     </td>
   </tr>
 </table>
 
 <details>
-<summary><strong>View Verified Cascade Specifications &amp; Sample Frame Benchmark (<code>640×480</code>, OpenCV <code>4.14.0</code>)</strong></summary>
+<summary><strong>View Verified Cascade Specifications &amp; Frame Benchmark (OpenCV <code>4.14.0</code>)</strong></summary>
 <br />
 
-| Scenario (`640×480` Frame) | `BGR2GRAY` Time | `detectMultiScale(f, 1.3, 6)` Time | Faces Detected (`len(g)`) | Returned Coordinates `(x1, y1, w1, h1)` |
+| Scenario | `BGR2GRAY` Time | `detectMultiScale(f, 1.3, 6)` Time | Faces Detected (`len(g)`) | Returned Coordinates `(x1, y1, w1, h1)` |
 | :--- | :---: | :---: | :---: | :--- |
-| **Single Frontal Subject** | `0.57 ms` | `19.77 ms` | `1` | `[(229, 125, 177, 177)]` |
-| **Two Frontal Subjects** | `0.64 ms` | `18.76 ms` | `2` | `[(157, 103, 125, 125), (376, 118, 115, 115)]` |
-| **90° Side Profile (Turned Away)** | `0.41 ms` | `16.24 ms` | `0` | `[]` (no boxes drawn; clean feed rendered) |
+| **Full Native Portrait (`631×946`)** | `0.58 ms` | `52.28 ms` | `1` | `[(237, 359, 133, 133)]` |
+| **Standard Webcam Framing (`640×480`)** | `0.35 ms` | `30.98 ms` | `1` | `[(241, 131, 136, 136)]` (`minNeighbors=6` drops `(40, 346, 31, 31)` noise seen at `1`) |
+| **Close-Up Webcam Framing (`640×480`)** | `0.35 ms` | `23.60 ms` | `1` | `[(208, 104, 222, 222)]` |
+| **Ornate Wall Backdrop Only (`640×480`)** | `0.31 ms` | `21.99 ms` | `0` | `[]` (no boxes drawn; clean feed rendered) |
 
 | Bundled XML File | Base Window | Stages | Classifier Trees | Size | Usage in [`face.py`](./face.py) |
 | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -153,8 +154,8 @@ face-scanner/
 │   └── screenshots/
 │       ├── 01-cascade-init-and-webcam-setup.png         # Stage 1: Cascade XML specs & VideoCapture(0) init
 │       ├── 02-grayscale-and-haar-detection.png          # Stage 2: BGR2GRAY conversion & detectMultiScale(f, 1.3, 6)
-│       ├── 03-live-opencv-window-detection.png          # Stage 3: Real Windows OpenCV "img" single & multi-face captures
-│       └── 04-frontal-bounds-and-clean-exit.png         # Stage 4: 90° profile behavior & Ctrl+T (h == 20) teardown
+│       ├── 03-live-opencv-window-detection.png          # Stage 3: Real Windows OpenCV "img" standard & close-up captures
+│       └── 04-frontal-bounds-and-clean-exit.png         # Stage 4: Backdrop filtering (minNeighbors=6) & Ctrl+T teardown
 ├── face.py                                              # 18-line real-time OpenCV webcam face scanner script
 ├── haarcascade_frontalface_default.xml                  # Pre-trained 25-stage frontal face Haar cascade (1.29 MB)
 ├── haarcascade_smile.xml                                # Pre-trained 20-stage smile Haar cascade (281.9 KB, optional)
